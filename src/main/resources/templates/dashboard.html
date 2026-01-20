@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>AI Projekt - Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Witaj w AI Projekt</h1>
+    <p>Wybierz narzędzie, którego chcesz użyć:</p>
+
+    <div class="tile-container">
+        <a th:href="@{/bmi}" class="tile">
+            <h3>Kalkulator BMI</h3>
+            <p>Sprawdź swój wskaźnik masy ciała</p>
+        </a>
+
+        <a th:href="@{/calories}" class="tile">
+            <h3>Kalkulator Kalorii</h3>
+            <p>Oblicz dzienne zapotrzebowanie</p>
+        </a>
+    </div>
+
+    <form th:action="@{/logout}" method="post" style="margin-top: 50px;">
+        <button type="submit" style="background: #6c757d;">Wyloguj</button>
+    </form>
+</div>
+</body>
+</html>

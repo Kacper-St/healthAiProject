@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Kalkulator Kalorii</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <a th:href="@{/}" style="text-decoration: none; color: #007bff;">← Powrót do Dashboardu</a>
+    <h1>Kalkulator Zapotrzebowania</h1>
+
+    <form th:action="@{/calories}" th:object="${calorieRequest}" method="post" class="tile" style="width: 100%; box-sizing: border-box;">
+        <div class="form-group">
+            <label>Płeć:</label>
+            <select th:field="*{gender}">
+                <option value="MALE">Mężczyzna</option>
+                <option value="FEMALE">Kobieta</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Waga (kg):</label>
+            <input type="number" step="0.1" th:field="*{weight}">
+            <span class="error" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Wzrost (cm):</label>
+            <input type="number" th:field="*{height}">
+            <span class="error" th:if="${#fields.hasErrors('height')}" th:errors="*{height}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Wiek:</label>
+            <input type="number" th:field="*{age}">
+            <span class="error" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Poziom aktywności:</label>
+            <select th:field="*{activityLevel}">
+                <option value="1.2">Brak aktywności (siedzący tryb życia)</option>
+                <option value="1.375">Niska aktywność (1-2 treningi/tydz)</option>
+                <option value="1.55">Średnia aktywność (3-4 treningi/tydz)</option>
+                <option value="1.725">Wysoka aktywność (codzienne treningi)</option>
+            </select>
+        </div>
+
+        <button type="submit">Oblicz Kalorie</button>
+    </form>
+
+    <div th:if="${result != null}" class="result-box">
+        <h3>Twoje TDEE: <span th:text="${result.value}"></span> kcal</h3>
+        <p th:text="${result.interpretation}"></p>
+    </div>
+</div>
+</body>
+</html>

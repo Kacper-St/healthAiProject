@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Kalkulator BMI</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <a th:href="@{/}" style="text-decoration: none; color: #007bff;">← Powrót do Dashboardu</a>
+    <h1>Kalkulator BMI</h1>
+
+    <form th:action="@{/bmi}" th:object="${bmiRequest}" method="post" class="tile" style="width: 100%; box-sizing: border-box;">
+        <div class="form-group">
+            <label>Waga (kg):</label>
+            <input type="number" step="0.1" th:field="*{weight}" placeholder="np. 75.5">
+            <span class="error" th:if="${#fields.hasErrors('weight')}" th:errors="*{weight}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Wzrost (cm):</label>
+            <input type="number" th:field="*{height}" placeholder="np. 180">
+            <span class="error" th:if="${#fields.hasErrors('height')}" th:errors="*{height}"></span>
+        </div>
+
+        <button type="submit">Oblicz BMI</button>
+    </form>
+
+    <div th:if="${result != null}" class="result-box">
+        <h3>Twój wynik: <span th:text="${result.value}"></span></h3>
+        <p>Interpretacja: <strong th:text="${result.interpretation}"></strong></p>
+    </div>
+</div>
+</body>
+</html>
